@@ -8,6 +8,7 @@ using HarmonyLib;
 using VogsBingoMod.Automarking;
 using VogsBingoMod.UI;
 using UnityEngine;
+using VogsBingoMod.Threading;
 
 namespace VogsBingoMod;
 
@@ -86,6 +87,7 @@ public partial class VogsBingoModPlugin : BaseUnityPlugin
             }
         }
         NetworkHandler.Update();
+        MainThreadEventHandler.Update();
     }
 
     void Awake()

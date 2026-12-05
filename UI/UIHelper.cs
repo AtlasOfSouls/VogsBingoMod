@@ -36,22 +36,20 @@ namespace VogsBingoMod.UI
         }
 
         // _Main methods are primarily for NetworkHandler to perform operations on the main thread to avoid rendering bugs
-        internal static IEnumerator NotifyOfRoomEnter_Main(RoomType roomType)
+        internal static void NotifyOfRoomEnter_Main()
         {
-            yield return null;
             uiCanvas.exitRoomButton?.gameObject.SetActive(true);
-            uiCanvas.SetDropdownOptions(roomType);
-            GoalColors.SetMyColorToDefault(roomType);
-            uiCanvas.teamColorsDropdown?.SetValueWithoutNotify(GoalColors.GetDropdownColor(roomType));
+            uiCanvas.SetDropdownOptions(NetworkHandler.roomType);
+            GoalColors.SetMyColorToDefault(NetworkHandler.roomType);
+            uiCanvas.teamColorsDropdown?.SetValueWithoutNotify(GoalColors.GetDropdownColor(NetworkHandler.roomType));
         }
 
-        internal static IEnumerator SetBoard_Main(string boardJson, RoomType roomType)
+        internal static void SetBoard_Main(string boardJson)
         {
-            yield return null;
             string[] goalNames = JsonHelper.GetNamesFromBoard(boardJson);
             try{
                 Automarker.SetGoalNames(goalNames);
-                uiCanvas.SetGoalNames(Automarker.AddSupportNotations(goalNames), roomType == RoomType.Bingosync ? 5 : 6);
+                uiCanvas.SetGoalNames(Automarker.AddSupportNotations(goalNames), NetworkHandler.roomType == RoomType.Bingosync ? 5 : 6);
                 Texture2D texture = new Texture2D(1, 1);
             } catch (Exception e)
             {
@@ -63,16 +61,14 @@ namespace VogsBingoMod.UI
             uiCanvas.ShowRevealCardButton();
         }
 
-        internal static IEnumerator NotifyOfConnectingToRoom_Main()
+        internal static void NotifyOfConnectingToRoom_Main()
         {
-            yield return null;
             uiCanvas.joinRoomButton?.gameObject.SetActive(false);
             uiCanvas.CloseInfoTextIfOpen();
         }
 
-        internal static IEnumerator NotifyOfConnectingToRoomCancel_Main(int errorCode = 0)
+        internal static void NotifyOfConnectingToRoomCancel_Main(int errorCode = 0)
         {
-            yield return null;
             uiCanvas.joinRoomButton?.gameObject.SetActive(true);
             string errorText = "An error occurred while connecting to the room ";
             switch (errorCode)
@@ -87,9 +83,8 @@ namespace VogsBingoMod.UI
             TriggerErrorText(uiCanvas.connectingErrorText, errorText);
         }
 
-        internal static IEnumerator NotifyOfRoomExit_Main(int errorCode = 0)
+        internal static void NotifyOfRoomExit_Main(int errorCode = 0)
         {
-            yield return null;
             uiCanvas.joinRoomButton?.gameObject.SetActive(true);
             uiCanvas.HideGoals();
             uiCanvas.exitRoomButton?.gameObject.SetActive(false);
@@ -100,9 +95,8 @@ namespace VogsBingoMod.UI
             }
         }
 
-        internal static IEnumerator UpdateGoal_Main(int colorID, bool shouldRemoveColor, int slotIndex)
+        internal static void UpdateGoal_Main(int colorID, bool shouldRemoveColor, int slotIndex)
         {
-            yield return null;
             if (shouldRemoveColor)
             {
                 uiCanvas.UnmarkGoal(colorID, slotIndex);
@@ -111,23 +105,20 @@ namespace VogsBingoMod.UI
             }
         }
 
-        internal static IEnumerator UnrevealCard_Main()
+        internal static void UnrevealCard_Main()
         {
-            yield return null;
             uiCanvas.HideGoals();
             uiCanvas.ShowCardLoadingText();
         }
 
-        internal static IEnumerator TriggerErrorText_Main()
+        internal static void TriggerErrorText_Main()
         {
-            yield return null;
             uiCanvas.errorText?.gameObject.SetActive(true);
             Coroutiner.CreateCoroutine(DisableErrorText(uiCanvas.errorText?.gameObject));
         }
 
-        internal static IEnumerator SetConnectionPendingActive_Main(bool setActive)
+        internal static void SetConnectionPendingActive_Main(bool setActive)
         {
-            yield return null;
             uiCanvas.connectionPendingIcon?.SetActive(setActive);
         }
 

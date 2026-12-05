@@ -25,6 +25,7 @@ namespace VogsBingoMod.UI
 
         internal void MarkGoal(int colorID)
         {
+            VogsBingoModPlugin.LogInfo($"Playing sound for goal mark \"{goalText}\"");
             if (colorID == GoalColors.myColorID)
             {
                 AudioHelper.Instance.PlayTeamMarkSound();

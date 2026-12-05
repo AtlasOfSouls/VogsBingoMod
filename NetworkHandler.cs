@@ -11,6 +11,7 @@ using System.Threading.Tasks;
 using VogsBingoMod.UI;
 using UnityEngine;
 using Newtonsoft.Json;
+using VogsBingoMod.Threading;
 
 namespace VogsBingoMod
 {
@@ -71,7 +72,7 @@ namespace VogsBingoMod
                 revealCardResponse.EnsureSuccessStatusCode();
             } catch (Exception e){
                 VogsBingoModPlugin.LogError($"{e.Message}");
-                Coroutiner.CreateCoroutine(UIHelper.TriggerErrorText_Main());
+                MainThreadEvent.SendNewEvent(UIHelper.TriggerErrorText_Main);
             }
             Task<string> readResponse = revealCardResponse.Content.ReadAsStringAsync();
             readResponse.ContinueWith(LogComplete);
@@ -100,7 +101,7 @@ namespace VogsBingoMod
             switchColorResponse.EnsureSuccessStatusCode();
             } catch (Exception e){
                 VogsBingoModPlugin.LogError($"{e.Message}");
-                Coroutiner.CreateCoroutine(UIHelper.TriggerErrorText_Main());
+                MainThreadEvent.SendNewEvent(UIHelper.TriggerErrorText_Main);
             }
             Task<string> readResponse = switchColorResponse.Content.ReadAsStringAsync();
             readResponse.ContinueWith(LogComplete);
@@ -147,7 +148,7 @@ namespace VogsBingoMod
             task.Dispose();
             if (!result.Equals("Blocked by Lockout"))
             {
-                Coroutiner.CreateCoroutine(UIHelper.TriggerErrorText_Main());
+                MainThreadEvent.SendNewEvent(UIHelper.TriggerErrorText_Main);
             } else
             {
                 VogsBingoModPlugin.LogInfo("Mark was blocked by lockout.");
@@ -179,11 +180,11 @@ namespace VogsBingoMod
                 } else
                 {
                     VogsBingoModPlugin.LogInfo("The room link that was entered could not be recognized.");
-                    Coroutiner.CreateCoroutine(UIHelper.NotifyOfConnectingToRoomCancel_Main(0));
+                    MainThreadEvent<int>.SendNewEvent(UIHelper.NotifyOfConnectingToRoomCancel_Main, 0);
                     return;
                 }
                 connectState = ConnectionState.Connecting;
-                Coroutiner.CreateCoroutine(UIHelper.NotifyOfConnectingToRoom_Main());
+                MainThreadEvent.SendNewEvent(UIHelper.NotifyOfConnectingToRoom_Main);
                 string jsonString = 
                 $"{{\"room\": \"{roomCode}\",\n\"nickname\": \"{nicknameInput}\",\n\"password\": \"{passwordInput}\"}}";
                 StringContent postReqContent = new StringContent(jsonString, Encoding.UTF8, "application/json");
@@ -209,7 +210,7 @@ namespace VogsBingoMod
             } catch (Exception)
             {
                 connectState = ConnectionState.NotConnected;
-                Coroutiner.CreateCoroutine(UIHelper.NotifyOfConnectingToRoomCancel_Main(0));
+                MainThreadEvent<int>.SendNewEvent(UIHelper.NotifyOfConnectingToRoomCancel_Main, 0);
                 return;
             }
             try{
@@ -234,7 +235,7 @@ namespace VogsBingoMod
             } catch (Exception e)
             {
                 VogsBingoModPlugin.LogError(e);
-                Coroutiner.CreateCoroutine(UIHelper.NotifyOfConnectingToRoomCancel_Main(1));
+                MainThreadEvent<int>.SendNewEvent(UIHelper.NotifyOfConnectingToRoomCancel_Main, 1);
             }
         }
 
@@ -259,7 +260,7 @@ namespace VogsBingoMod
             wsTask.Dispose();
             StartListeningForMessages();
             connectState = ConnectionState.Connected;
-            Coroutiner.CreateCoroutine(UIHelper.NotifyOfRoomEnter_Main(roomType));
+            MainThreadEvent.SendNewEvent(UIHelper.NotifyOfRoomEnter_Main);
             SetMyColor((int)GoalColors.GetDefaultColor(roomType));
             RequestBoardViaHttp();
         }
@@ -296,7 +297,7 @@ namespace VogsBingoMod
             }
             webSocketClient = null;
             connectState = ConnectionState.NotConnected;
-            Coroutiner.CreateCoroutine(UIHelper.NotifyOfRoomExit_Main());
+            MainThreadEvent<int>.SendNewEvent(UIHelper.NotifyOfRoomExit_Main, 0);
             VogsBingoModPlugin.LogInfo("The room has been exited.");
         }
 
@@ -332,7 +333,7 @@ namespace VogsBingoMod
         {
             string boardJson = readBoardTask.Result;
             readBoardTask.Dispose();
-            Coroutiner.CreateCoroutine(UIHelper.SetBoard_Main(boardJson, roomType));
+            MainThreadEvent<string>.SendNewEvent(UIHelper.SetBoard_Main, boardJson);
         }
 
         static void StartListeningForMessages()
@@ -396,8 +397,9 @@ namespace VogsBingoMod
             int colorID = GoalColors.NameToID(jsonGoalMark.color);
             bool remove = jsonGoalMark.remove;
             int slotIndex = int.Parse(jsonGoalMark.square.slot.Substring(4)) - 1;
+            VogsBingoModPlugin.LogInfo("Going to make the coroutine to mark a goal");
             try{
-                Coroutiner.CreateCoroutine(UIHelper.UpdateGoal_Main(colorID, remove, slotIndex));
+                MainThreadGoalEvent.SendNewEvent(UIHelper.UpdateGoal_Main, colorID, remove, slotIndex);
             } catch (Exception e)
             {
                 VogsBingoModPlugin.LogError(e);
@@ -406,13 +408,9 @@ namespace VogsBingoMod
 
         static void HandleNewCardMessage()
         {
-            Coroutiner.CreateCoroutine(UIHelper.UnrevealCard_Main());
-            Coroutiner.CreateCoroutine(RequestNewBoardAfterWaiting());
-        }
-
-        static IEnumerator RequestNewBoardAfterWaiting()
-        {
-            yield return new WaitForSecondsRealtime(1);
+            MainThreadEvent.SendNewEvent(UIHelper.UnrevealCard_Main);
+            // Wait 1 second to make sure that bingosync can update the card on its end (should probably rewrite this tbh)
+            Thread.Sleep(1000);
             RequestBoardViaHttp();
         }
 
@@ -458,7 +456,7 @@ namespace VogsBingoMod
             CancelHttpTasks();
             connectState = ConnectionState.NotConnected;
             CurrentHttpTasks.SetIsExitingRoom(false);
-            Coroutiner.CreateCoroutine(UIHelper.NotifyOfRoomExit_Main(errorCode));
+            MainThreadEvent<int>.SendNewEvent(UIHelper.NotifyOfRoomExit_Main, errorCode);
         }
 
         static void CancelHttpTasks()
@@ -495,7 +493,7 @@ namespace VogsBingoMod
             internal new void Add(Task<HttpResponseMessage> task, CancellationTokenSource tokenSource)
             {
                 base.Add(task, tokenSource);
-                Coroutiner.CreateCoroutine(UIHelper.SetConnectionPendingActive_Main(true));
+                MainThreadEvent<bool>.SendNewEvent(UIHelper.SetConnectionPendingActive_Main, true);
             }
 
             internal new bool Remove(Task<HttpResponseMessage> task)
@@ -506,7 +504,7 @@ namespace VogsBingoMod
                     this[task].Dispose();
                     task.Dispose();
                     bool result = base.Remove(task);
-                    Coroutiner.CreateCoroutine(UIHelper.SetConnectionPendingActive_Main(this.Count > 0 || isExitingRoom));
+                    MainThreadEvent<bool>.SendNewEvent(UIHelper.SetConnectionPendingActive_Main, this.Count > 0 || isExitingRoom);
                     return result;
                 }
                 return false;
@@ -521,7 +519,7 @@ namespace VogsBingoMod
                     pair.Key.Dispose();
                 }
                 base.Clear();
-                Coroutiner.CreateCoroutine(UIHelper.SetConnectionPendingActive_Main(isExitingRoom));
+                MainThreadEvent<bool>.SendNewEvent(UIHelper.SetConnectionPendingActive_Main, isExitingRoom);
             }
 
             internal void SetIsExitingRoom(bool isExitingRoom)
@@ -529,10 +527,10 @@ namespace VogsBingoMod
                 this.isExitingRoom = isExitingRoom;
                 if (isExitingRoom)
                 {
-                    Coroutiner.CreateCoroutine(UIHelper.SetConnectionPendingActive_Main(true));
+                    MainThreadEvent<bool>.SendNewEvent(UIHelper.SetConnectionPendingActive_Main, true);
                 } else
                 {
-                    Coroutiner.CreateCoroutine(UIHelper.SetConnectionPendingActive_Main(this.Count > 0));
+                    MainThreadEvent<bool>.SendNewEvent(UIHelper.SetConnectionPendingActive_Main, this.Count > 0);
                 }
             }
 

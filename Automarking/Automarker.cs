@@ -65,7 +65,7 @@ namespace VogsBingoMod.Automarking
             return BoardHasGoal((int)goalID);
         }
 
-        /// Returns true if the mark should succeed, false otherwise
+        /// Returns true if the all of the goals mapped to that ID should succeed, false otherwise
         internal static bool MarkIfAvailable(int goalID, bool debug = false)
         {
             if (UICanvas.GetInstance().revealCardButton == null)

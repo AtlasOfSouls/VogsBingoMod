@@ -52,7 +52,7 @@ namespace VogsBingoMod.UI
                     texture.SetPixel(i, j, GoalColors.colorsList[(int)GoalColorID.none]);
                 }
             }
-            texture.Apply();
+            texture.Apply(false);
         }
 
         internal static bool ShouldSliceSprite(string imgName)

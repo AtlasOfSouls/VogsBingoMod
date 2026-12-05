@@ -14,6 +14,7 @@ namespace VogsBingoMod.UI
 
         internal void AddColor(int colorID)
         {
+            VogsBingoModPlugin.LogInfo($"Trying to add color {GoalColors.IDToName(colorID)} to the goal");
             if (currentColorIDs.BinarySearch(colorID) < 0){
                 currentColorIDs.Add(colorID);
                 currentColorIDs.Sort();
@@ -56,6 +57,7 @@ namespace VogsBingoMod.UI
                 ResetColors();
                 return;
             }
+            VogsBingoModPlugin.LogInfo($"Starting to loop through the pixel color-setting process");
             int colorSegmentSize = (Texture.width + Texture.height) / currentColorIDs.Count;
             for (int i = 0; i < Texture.width; i++)
             {
