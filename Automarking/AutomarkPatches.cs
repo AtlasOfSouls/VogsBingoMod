@@ -502,10 +502,10 @@ namespace VogsBingoMod.Automarking
                     SaveData.SevitorBoranKilled.Value = true;
                     break;
                 case GoalHelper.EnemyNameWardenfly:
-                    Automarker.CheckIfGoalCompleted(GoalID.WardenflyJournalEntry);
+                    SaveData.WardenflyKilled.Value = true;
                     break;
                 case GoalHelper.EnemyNameBurningBug:
-                    Automarker.CheckIfGoalCompleted(GoalID.BurningBugJournalEntry);
+                    SaveData.BurningBugKilled.Value = true;
                     break;
                 default:
                     break;
