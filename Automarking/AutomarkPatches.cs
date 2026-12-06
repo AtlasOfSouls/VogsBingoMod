@@ -48,6 +48,7 @@ namespace VogsBingoMod.Automarking
             {
                 return;
             }
+            VogsBingoModPlugin.LogInfo(__instance.name);
             switch (__instance.name)
             {
                 case "Crow Feathers":
@@ -67,6 +68,9 @@ namespace VogsBingoMod.Automarking
                     break;
                 case "Fine Pins":
                     Automarker.MarkIfAvailable(GoalID.FinePins);
+                    break;
+                case "Save Sherma":
+                    Automarker.MarkIfAvailable(GoalID.SaveShermainWhiteward);
                     break;
                 default:
                     break;
@@ -101,6 +105,7 @@ namespace VogsBingoMod.Automarking
         [HarmonyPatch(typeof(CollectableUIMsg),nameof(CollectableUIMsg.Spawn),[typeof(ICollectableUIMsgItem),typeof(Color),typeof(CollectableUIMsg),typeof(bool)])]
         static void UIMsgPatch(ICollectableUIMsgItem item)
         {
+            VogsBingoModPlugin.LogInfo(item.GetUIMsgSprite().name);
             switch (item.GetUIMsgSprite().name)
             {
                 case GoalHelper.SpriteNameBellhomeKey:
@@ -165,6 +170,7 @@ namespace VogsBingoMod.Automarking
                     SaveData.RelicTypesCurrentlyHeld.AddFlag((uint)RelicTypeFlags.WeaverEffigy);
                     break;
                 case GoalHelper.SpriteNameChoralCommandment:
+                    SaveData.ChoralCommandments.Value++;
                     SaveData.RelicTypesObtained.AddFlag((uint)RelicTypeFlags.ChoralCommandment);
                     SaveData.RelicTypesCurrentlyHeld.AddFlag((uint)RelicTypeFlags.ChoralCommandment);
                     break;
@@ -227,6 +233,12 @@ namespace VogsBingoMod.Automarking
                 case GoalHelper.SpriteNameSethMemento:
                     SaveData.MementosObtained.Value++;
                     break;
+                case GoalHelper.SpriteNameCogCoreMap:
+                    SaveData.CogworkCoreMapObtained.Value = true;
+                    break;
+                case GoalHelper.SpriteNameUnderworksMap:
+                    SaveData.UnderworksMapObtained.Value = true;
+                    break;
                 default:
                     break;
             }
@@ -236,6 +248,7 @@ namespace VogsBingoMod.Automarking
         [HarmonyPatch(typeof(InventoryItemCollectable),nameof(InventoryItemCollectable.PlayConsumeFinalShake))]
         static void ConsumeCollectablePatch(InventoryItemCollectable __instance)
         {
+            VogsBingoModPlugin.LogInfo(__instance.name);
             switch(__instance.name)
             {
                 case GoalHelper.ObjectNameRosaryNecklace:
@@ -321,6 +334,7 @@ namespace VogsBingoMod.Automarking
         [HarmonyPatch(typeof(EnemyJournalManager),nameof(EnemyJournalManager.RecordKill),[typeof(EnemyJournalRecord), typeof(bool),typeof(bool)])]
         static void KillRecordPatch(EnemyJournalRecord journalRecord)
         {
+            VogsBingoModPlugin.LogInfo(journalRecord.name);
             switch (journalRecord.name)
             {
                 case GoalHelper.EnemyNameCogworkClapper:
@@ -474,6 +488,24 @@ namespace VogsBingoMod.Automarking
                     break;
                 case GoalHelper.EnemyNameGarmondZaza:
                     Automarker.MarkIfAvailable(GoalID.GarmondandZaza);
+                    break;
+                case GoalHelper.EnemyNameDrapemite:
+                    SaveData.DrapemiteKilled.Value = true;
+                    break;
+                case GoalHelper.EnemyNameGiantDrapemite:
+                    SaveData.GiantDrapemiteKilled.Value = true;
+                    break;
+                case GoalHelper.EnemyNameServitorIgnim:
+                    SaveData.ServitorIgnimKilled.Value = true;
+                    break;
+                case GoalHelper.EnemyNameServitorBoran:
+                    SaveData.SevitorBoranKilled.Value = true;
+                    break;
+                case GoalHelper.EnemyNameWardenfly:
+                    Automarker.CheckIfGoalCompleted(GoalID.WardenflyJournalEntry);
+                    break;
+                case GoalHelper.EnemyNameBurningBug:
+                    Automarker.CheckIfGoalCompleted(GoalID.BurningBugJournalEntry);
                     break;
                 default:
                     break;
@@ -710,6 +742,12 @@ namespace VogsBingoMod.Automarking
                     break;
                 case "Bellway_Shadow" when __instance.fsm.GameObjectName.Equals("Bellway Toll Machine"):
                     Automarker.MarkIfAvailable(GoalID.BilewaterBellway);
+                    break;
+                case "Shellwood_19":
+                    Automarker.CheckIfGoalCompleted(GoalID.ShellwoodandPutrifiedDuctsBellways, "Shellwood_19");
+                    break;
+                case "Bellway_Aqueduct":
+                    Automarker.CheckIfGoalCompleted(GoalID.ShellwoodandPutrifiedDuctsBellways, "Bellway_Aqueduct");
                     break;
                 case "Cog_10":
                     Automarker.MarkIfAvailable(GoalID.ActivateSecondSentinel);
@@ -957,12 +995,16 @@ namespace VogsBingoMod.Automarking
         {
             foreach (SavedItem item in __instance.giveOnFirstTalkItems)
             {
+                VogsBingoModPlugin.LogInfo(item.name);
                 switch(item.name){
                     case "Magnetite":
                         Automarker.MarkIfAvailable(GoalID.InspectMagnetiteinBrightvein);
                         break;
                     case GoalHelper.ItemNameFlintstone:
                         Automarker.MarkIfAvailable(GoalID.InspectFlintstoneinDeepDocks);
+                        break;
+                    case "Voltstone":
+                        Automarker.MarkIfAvailable(GoalID.InspectVoltridianinVoltnest);
                         break;
                     default:
                         break;
@@ -1224,6 +1266,9 @@ namespace VogsBingoMod.Automarking
                     if (IsScene("Coral_37"))
                         SaveData.BlastedSilkeater.Value = true;
                     break;
+                case "Fixer Idol":
+                    Automarker.MarkIfAvailable(GoalID.HornetStatuette);
+                    break;
                 default:
                     break;
             }
@@ -1249,9 +1294,14 @@ namespace VogsBingoMod.Automarking
         {
             if (__result != IHitResponder.Response.None)
             {
+                VogsBingoModPlugin.LogInfo(__instance.playerDataBool);
                 if (__instance.playerDataBool.Equals("openedCitadelSpaRight"))
                 {
                     Automarker.MarkIfAvailable(GoalID.OpentheCitadelSpaEastDoor);
+                }
+                if (__instance.persistent != null && __instance.persistent.name.Equals("ant_lever_persistent"))
+                {
+                    Automarker.MarkIfAvailable(GoalID.HittheFarFieldsChestLever);
                 }
             }
         }
@@ -1291,6 +1341,51 @@ namespace VogsBingoMod.Automarking
                     break;
                 default:
                     break;
+            }
+        }
+
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(BattleScene), nameof(BattleScene.WaveEnd))]
+        static void ArenaWavePatch(BattleScene __instance)
+        {
+            if (GetSceneName().Equals("Shadow_18") && __instance.currentWave >= 4)
+            {
+                Automarker.MarkIfAvailable(GoalID.ClearGroalsArena);
+            }
+        }
+
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(NeedolinTextOwner), nameof(NeedolinTextOwner.AddNeedolinText))]
+        static void NeedolinTextPatch(NeedolinTextOwner __instance)
+        {
+            switch (GetSceneName())
+            {
+                case "Room_Pinstress":
+                    SaveData.SangWithPinstress.Value = true;
+                    break;
+                case "Bone_East_Umbrella":
+                    SaveData.SangWithSeamstress.Value = true;
+                    break;
+            }
+        }
+
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(ShowCustomNeedolinMsgFromTemplate), nameof(ShowCustomNeedolinMsgFromTemplate.OnEnter))]
+        static void NeedolinLorePatch(ShowCustomNeedolinMsgFromTemplate __instance)
+        {
+            if (__instance.owner.gameObject.name.Equals("thread_memory"))
+            {
+                SaveData.SangWithDuctsTent.Value = true;
+            }
+        }
+
+        [HarmonyPrefix]
+        [HarmonyPatch(typeof(UnMaggotRegion), nameof(UnMaggotRegion.StopMaggots))]
+        static void UnMaggotPatch(UnMaggotRegion __instance)
+        {
+            if (__instance.unMaggotRoutine != null)
+            {
+                Automarker.MarkIfAvailable(GoalID.WashoffMuckmaggotsinWater);
             }
         }
         

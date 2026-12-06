@@ -301,6 +301,27 @@ namespace VogsBingoMod.Automarking
                 case GoalID.TalktoGrishkinandGilly:
                     goalCompleted = SaveData.GillySpokenTo && SaveData.GrishkinSpokenTo;
                     break;
+                case GoalID.ShellwoodandPutrifiedDuctsBellways:
+                    goalCompleted = (context.Equals("Shellwood_19") && PlayerData.instance.UnlockedAqueductStation) || (context.Equals("Bellway_Aqueduct") && PlayerData.instance.UnlockedShellwoodStation);
+                    break;
+                case GoalID.DrapemiteandGiantDrapemiteJournalEntries:
+                    goalCompleted = SaveData.GiantDrapemiteKilled && SaveData.DrapemiteKilled && SaveData.HasJournal;
+                    break;
+                case GoalID.CogworkCoreandUnderworksMaps:
+                    goalCompleted = SaveData.CogworkCoreMapObtained && SaveData.UnderworksMapObtained;
+                    break;
+                case GoalID.ServitorsIgnimandBoranJournalEntries:
+                    goalCompleted = SaveData.ServitorIgnimKilled && SaveData.SevitorBoranKilled && SaveData.HasJournal;
+                    break;
+                case GoalID.WardenflyJournalEntry:
+                    goalCompleted = SaveData.WardenflyKilled && SaveData.HasJournal;
+                    break;
+                case GoalID.BurningBugJournalEntry:
+                    goalCompleted = SaveData.BurningBugKilled && SaveData.HasJournal;
+                    break;
+                case GoalID.PlayNeedolinforPinstressSeamstressandDuctstent:
+                    goalCompleted = SaveData.SangWithDuctsTent && SaveData.SangWithPinstress && SaveData.SangWithSeamstress;
+                    break;
                 default:
                     VogsBingoModPlugin.LogError($"There isn't a check for goalID {goalID}");
                     break;

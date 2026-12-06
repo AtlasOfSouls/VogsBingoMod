@@ -248,6 +248,20 @@ namespace VogsBingoMod.Automarking
         TalktoGrishkinandGilly = 241,
         CovetousPilgrimJournalEntry = 242,
         OpentheCitadelSpaEastDoor = 243,
-        KillTwoShardillards = 244
+        KillTwoShardillards = 244,
+        HornetStatuette = 245,
+        ShellwoodandPutrifiedDuctsBellways = 246,
+        InspectVoltridianinVoltnest = 247,
+        DrapemiteandGiantDrapemiteJournalEntries = 248,
+        ClearGroalsArena = 249,
+        SaveShermainWhiteward = 250,
+        ThreeChoralCommandments = 251,
+        CogworkCoreandUnderworksMaps = 252,
+        ServitorsIgnimandBoranJournalEntries = 253,
+        PlayNeedolinforPinstressSeamstressandDuctstent = 254,
+        HittheFarFieldsChestLever = 255,
+        WashoffMuckmaggotsinWater = 256,
+        BurningBugJournalEntry = 257,
+        WardenflyJournalEntry = 258
     }
 }

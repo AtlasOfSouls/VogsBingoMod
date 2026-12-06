@@ -23,7 +23,11 @@ namespace VogsBingoMod.Automarking
             GoalID.ShadowChargerJournalEntry,
             GoalID.CogworkClapperJournalEntry,
             GoalID.MassiveMossgrubJournalEntry,
-            GoalID.CovetousPilgrimJournalEntry
+            GoalID.CovetousPilgrimJournalEntry,
+            GoalID.DrapemiteandGiantDrapemiteJournalEntries,
+            GoalID.ServitorsIgnimandBoranJournalEntries,
+            GoalID.BurningBugJournalEntry,
+            GoalID.WardenflyJournalEntry
             ], "HasJournal");
         internal static SaveDataBool CogworkClapperKilled = new([GoalID.CogworkClapperJournalEntry], "CogworkClapperKilled");
         internal static SaveDataBool SquirrmKilled = new([GoalID.SquirrmJournalEntry], "SquirrmKilled");
@@ -69,6 +73,17 @@ namespace VogsBingoMod.Automarking
         internal static SaveDataBool UnderworksLibrary_11bSpoolFrag = new([GoalID.UnderworksSpoolFragmentsTwo], "UnderworksLibrary_11bSpoolFrag");
         internal static SaveDataBool GillySpokenTo = new([GoalID.TalktoGrishkinandGilly], "GillySpokenTo");
         internal static SaveDataBool GrishkinSpokenTo = new([GoalID.TalktoGrishkinandGilly], "GrishkinSpokenTo");
+        internal static SaveDataBool GiantDrapemiteKilled = new([GoalID.DrapemiteandGiantDrapemiteJournalEntries], "GiantDrapemiteKilled");
+        internal static SaveDataBool DrapemiteKilled = new([GoalID.DrapemiteandGiantDrapemiteJournalEntries], "DrapemiteKilled");
+        internal static SaveDataBool CogworkCoreMapObtained = new([GoalID.CogworkCoreandUnderworksMaps], "CogworkCoreMapObtained");
+        internal static SaveDataBool UnderworksMapObtained = new([GoalID.CogworkCoreandUnderworksMaps], "UnderworksMapObtained");
+        internal static SaveDataBool ServitorIgnimKilled = new([GoalID.ServitorsIgnimandBoranJournalEntries], "ServitorIgnimKilled");
+        internal static SaveDataBool SevitorBoranKilled = new([GoalID.ServitorsIgnimandBoranJournalEntries], "SevitorBoranKilled");
+        internal static SaveDataBool WardenflyKilled = new([GoalID.WardenflyJournalEntry], "WardenflyKilled");
+        internal static SaveDataBool BurningBugKilled = new([GoalID.BurningBugJournalEntry], "BurningBugKilled");
+        internal static SaveDataBool SangWithPinstress = new([GoalID.PlayNeedolinforPinstressSeamstressandDuctstent], "SangWithPinstress");
+        internal static SaveDataBool SangWithSeamstress = new([GoalID.PlayNeedolinforPinstressSeamstressandDuctstent], "SangWithSeamstress");
+        internal static SaveDataBool SangWithDuctsTent = new([GoalID.PlayNeedolinforPinstressSeamstressandDuctstent], "SangWithDuctsTent");
         internal static SaveDataInt Crests = new([new(){markValue = 3, goalToMark = GoalID.ThreeNonHunterCrests}], "Crests");
         internal static SaveDataInt ExtraMasks = new([new(){markValue = 1, goalToMark = GoalID.OneExtraMask}, new(){markValue = 2, goalToMark = GoalID.TwoExtraMasks}], "ExtraMasks");
         internal static SaveDataInt SilkHearts = new([new(){markValue = 2, goalToMark = GoalID.TwoSilkHearts}], "SilkHearts");
@@ -82,6 +97,7 @@ namespace VogsBingoMod.Automarking
         internal static SaveDataInt RuneHarps = new([new(){markValue = 2, goalToMark = GoalID.ObtainTwoRuneHarps}], "RuneHarps");
         internal static SaveDataInt BoneScrolls = new([new(){markValue = 3, goalToMark = GoalID.ObtainThreeBoneScrolls}, new(){markValue = 4, goalToMark = GoalID.ObtainFourBoneScrolls}], "BoneScrolls");
         internal static SaveDataInt WeaverEffigies = new([new(){markValue = 2, goalToMark = GoalID.TwoWeaverEffigies}], "WeaverEffigies");
+        internal static SaveDataInt ChoralCommandments = new([new(){markValue = 3, goalToMark = GoalID.ThreeChoralCommandments}], "ChoralCommandments");
         internal static SaveDataInt PsalmCylinders = new([new(){markValue = 3, goalToMark = GoalID.ThreePsalmCylinders}], "PsalmCylinders");
         internal static SaveDataInt BeastShards = new([new(){markValue = 2, goalToMark = GoalID.ObtainTwoBeastShards}, new(){markValue = 3, goalToMark = GoalID.ObtainThreeBeastShards}, new(){markValue = 4, goalToMark = GoalID.ObtainFourBeastShards}, new(){markValue = 5, goalToMark = GoalID.ObtainFiveBeastShards}], "BeastShards");
         internal static SaveDataInt CogheartPieces = new([new(){markValue = 1, goalToMark = GoalID.OneCogheartPiece}, new(){markValue = 2, goalToMark = GoalID.TwoCogheartPieces}], "CogheartPieces");

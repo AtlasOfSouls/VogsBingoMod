@@ -243,5 +243,19 @@
     {"name": "Talk to Grishkin and Gilly", "automarking_support": true},
     {"name": "Covetous Pilgrim Journal Entry", "automarking_support": true},
     {"name": "Open the Citadel Spa East Door", "automarking_support": true},
-    {"name": "Kill 2 Shardillards", "automarking_support": true}
+    {"name": "Kill 2 Shardillards", "automarking_support": true},
+    {"name": "Hornet Statuette", "automarking_support": true},
+    {"name": "Shellwood & Putrified Ducts Bellways", "automarking_support": true},
+    {"name": "Inspect Voltridian in Voltnest", "automarking_support": true},
+    {"name": "Drapemite & Giant Drapemite Journal Entries", "automarking_support": true},
+    {"name": "Clear Groal's Arena", "automarking_support": true},
+    {"name": "Save Sherma in Whiteward", "automarking_support": true},
+    {"name": "3 Choral Commandments", "automarking_support": true},
+    {"name": "Cogwork Core & Underworks Maps", "automarking_support": true},
+    {"name": "Servitors Ignim & Boran Journal Entries", "automarking_support": true},
+    {"name": "Play Needolin for Pinstress, Seamstress, & Ducts tent", "automarking_support": true},
+    {"name": "Hit the Far Fields Chest Lever", "automarking_support": true},
+    {"name": "Wash off Muckmaggots in Water", "automarking_support": true},
+    {"name": "Burning Bug Journal Entry", "automarking_support": true},
+    {"name": "Wardenfly Journal Entry", "automarking_support": true}
 ]

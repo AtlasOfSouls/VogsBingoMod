@@ -48,6 +48,8 @@ namespace VogsBingoMod.Automarking
         internal const string SpriteNameCrawMemento = "craw_court_memento";
         internal const string SpriteNameSprintmasterMemento = "sprintmaster_memento";
         internal const string SpriteNameSethMemento = "seth_memento";
+        internal const string SpriteNameCogCoreMap = "Shop_map_icon__0012_cog";
+        internal const string SpriteNameUnderworksMap = "Shop_map_icon_understore";
         internal const string EnemyNameCogworkClapper = "Song Automaton Ball";
         internal const string EnemyNameSquirrm = "Coral Judge Child";
         internal const string EnemyNameSkullwing = "Bone Goomba Bounce Fly";
@@ -85,6 +87,12 @@ namespace VogsBingoMod.Automarking
         internal const string EnemyNameShardillard = "Shell Fossil Mimic";
         internal const string EnemyNameGarmondZaza = "Garmond_Zaza";
         internal const string EnemyNamePilgrimPouncer = "Pilgrim 01";
+        internal const string EnemyNameDrapemite = "Mite Heavy";
+        internal const string EnemyNameGiantDrapemite = "Understore Mite Giant";
+        internal const string EnemyNameServitorIgnim = "Weaver Servitor";
+        internal const string EnemyNameServitorBoran = "Weaver Servitor Large";
+        internal const string EnemyNameWardenfly = "Slab Fly Large";
+        internal const string EnemyNameBurningBug = "Farmer Wisp";
         internal const string NPCNameShakra = "Mapper NPC";
         internal const string NPCNameShakraSitting = "Mapper Sit NPC";
         internal const string NPCNameShakraDupe = "Mapper NPC (1)";
