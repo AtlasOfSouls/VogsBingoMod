@@ -35,6 +35,7 @@ public partial class VogsBingoModPlugin : BaseUnityPlugin
     internal ConfigEntry<OpacityOptions> opacitySetting;
     internal ConfigEntry<BingosyncDefaultColorOptions> defaultBingosyncColor;
     internal ConfigEntry<CaravanDefaultColorOptions> defaultCaravanColor;
+    internal ConfigEntry<bool> resetTimerOnRoomExit;
 
     internal enum UIScaleOptions
     {
@@ -104,13 +105,14 @@ public partial class VogsBingoModPlugin : BaseUnityPlugin
         this.teamMarkSoundsVolume = Config.Bind<AudioVolume>("Audio Options", "2.1: Team Mark Sound Volume", AudioVolume.Medium, "Plays a sound when your color marks a goal.");
         this.opponentMarkSoundsVolume = Config.Bind<AudioVolume>("Audio Options", "2.2: Opponent Mark Sound Volume", AudioVolume.Medium, "Plays a sound when any color other than yours marks a goal.");
         this.opacitySetting = Config.Bind<OpacityOptions>("UI Settings", "4.1: Opacity Level", OpacityOptions.Opaque, "The current opacity level of the UI.");
-        this.showTimer = Config.Bind<bool>("UI Settings", "4.2: Show Timer", true, "Whether or not to display the timer when the board is visible.");
+        this.showTimer = Config.Bind<bool>("UI Settings", "4.2: Show Timer", true, "Whether or not to display the timer. The timer can still run even while not visible.");
         this.startStopTimerKeybind = Config.Bind<KeyCode>("Keybinds", "3.4: Start/Stop Timer", KeyCode.None, "Starts or stops the timer. Will work even if the timer is not visible.");
         this.resetTimer = Config.Bind<KeyCode>("Keybinds", "3.5: Reset Timer", KeyCode.None, "Resets the timer.");
         this.startTimerOnReveal = Config.Bind<bool>("Other", "5.1: Start Timer on Card Reveal", true, "Whether or not the timer automatically starts upon revealing the card. If the timer is already going, it continues.");
         this.startTimerOnAutomarkWithHidden = Config.Bind<bool>("Other", "5.2: Start Timer on Automark With Card Hidden", false, "Starts the timer when clicking automark with card hidden.");
         this.defaultBingosyncColor = Config.Bind<BingosyncDefaultColorOptions>("Other", "5.3: Default Bingosync Color", BingosyncDefaultColorOptions.red, "The color that you will default to when joining a bingosync room.");
         this.defaultCaravanColor = Config.Bind<CaravanDefaultColorOptions>("Other", "5.4: Default Caravan Color", CaravanDefaultColorOptions.hornet, "The color that you will default to when joining a caravan room.");
+        this.resetTimerOnRoomExit = Config.Bind<bool>("Other", "5.5: Reset Timer on Room Exit", false, "Resets the timer whenever you leave a bingo room.");
         uiScaleConfig.SettingChanged += UIScaleChanged;
         nameAutofill.SettingChanged += NameAutofillChanged;
         passwordAutofill.SettingChanged += PasswordAutofillChanged;

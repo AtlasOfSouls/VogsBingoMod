@@ -145,7 +145,7 @@ namespace VogsBingoMod.UI
                     break;
                 case VisibilityState.JustBoard:
                     uiCanvas.boardObj.SetActive(false);
-                    uiCanvas.UpdateTimerPosition();
+                    uiCanvas.UpdateTimerPosition(true);
                     visibilityState = VisibilityState.Nothing;
                     break;
                 case VisibilityState.Nothing:

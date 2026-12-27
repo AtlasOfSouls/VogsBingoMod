@@ -186,6 +186,10 @@ namespace VogsBingoMod.UI
                 this.exitRoomButton?.gameObject.SetActive(false);
                 this.revealCardButton?.gameObject.SetActive(false);
                 HideGoals();
+                if (VogsBingoModPlugin.instance.resetTimerOnRoomExit.Value)
+                {
+                    ResetTimer();
+                }
                 NetworkHandler.ExitRoom();
             }
         }
@@ -411,9 +415,9 @@ namespace VogsBingoMod.UI
             timerText?.gameObject.SetActive(VogsBingoModPlugin.instance.showTimer.Value);
         }
 
-        internal void UpdateTimerPosition()
+        internal void UpdateTimerPosition(bool forceToCorner = false)
         {
-            if (areGoalsVisible)
+            if (areGoalsVisible && !forceToCorner)
             {
                 Vector3 leftmostGoalPosition = GetTopLeftmostGoalPosition();
                 timerText?.gameObject.transform.position = leftmostGoalPosition + (Vector3.left * 125 + Vector3.up * 80) * GetUIScaleFromConfig();
