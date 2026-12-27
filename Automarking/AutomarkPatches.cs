@@ -1299,7 +1299,7 @@ namespace VogsBingoMod.Automarking
                 {
                     Automarker.MarkIfAvailable(GoalID.OpentheCitadelSpaEastDoor);
                 }
-                if (__instance.persistent != null && __instance.persistent.name.Equals("ant_lever_persistent"))
+                if (GetSceneName().Equals("Bone_East_17") && __instance.persistent != null && __instance.persistent.name.Equals("ant_lever_persistent"))
                 {
                     Automarker.MarkIfAvailable(GoalID.HittheFarFieldsChestLever);
                 }

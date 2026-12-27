@@ -106,8 +106,7 @@ namespace VogsBingoMod.UI
             UIHelper.SetupJoinRoomFieldNavigation();
             this.infoButton = UIHelper.CreateUIButton(joinRoomButton.gameObject.transform, "InfoButton", ToggleInfoText, null, "How to Use", 59, -325, width: 300, height: 50);
             this.infoText = UIHelper.CreateUIButton(UICanvas.GetInstance().transform, "InformationText", ToggleInfoText, null, infoTextString, width: 1000, height: 1000);
-            this.timerText = UIHelper.CreateUIText(boardObj.transform, "TimerText", "00:00:00\n00:00:00", 30, -830, 10, 400, 200, anchor: TextAnchor.MiddleRight);
-            this.ShowHideTimerIfAllowed(false);
+            this.timerText = UIHelper.CreateUIText(UICanvas.GetInstance().transform, "TimerText", "00:00:00\n00:00:00", 30, 0, 70 * GetUIScaleFromConfig(), 400, 200, anchor: TextAnchor.MiddleRight, canvasAnchor: UIAnchor.TopRight);
             this.infoText.transform.GetChild(0).gameObject.GetComponent<Text>().alignment = TextAnchor.MiddleLeft;
             this.ToggleInfoText();
             bingosyncColorOptions = new List<Dropdown.OptionData>();
@@ -118,7 +117,7 @@ namespace VogsBingoMod.UI
                 caravanColorOptions.Add(new Dropdown.OptionData($"  {GoalColors.ColorOptions[i+GoalColors.CaravanColorsFirstID]}"));
             }
             teamColorsDropdown = UIHelper.CreateUIDropdown(this.exitRoomButton.transform, "TeamSelector", TeamChanged, bingosyncColorOptions, -325, 30);
-            UpdateUIScale();
+            UpdateUIScale(true);
         }
 
         internal void FixedUpdate()
@@ -143,24 +142,22 @@ namespace VogsBingoMod.UI
         internal void ShowGoals()
         {
             revealCardButton?.gameObject.SetActive(false);
-            this.ShowHideTimerIfAllowed(true);
             for (int i = 0; i < uiGoals.Length; i++)
             {
                 uiGoals[i].gameObject.SetActive(true);
             }
             areGoalsVisible = true;
-            ShowHideTimerIfAllowed(true);
+            UpdateTimerPosition();
         }
 
         internal void HideGoals()
         {
-            this.ShowHideTimerIfAllowed(false);
             for (int i = 0; i < uiGoals.Length; i++)
             {
                 uiGoals[i].gameObject.SetActive(false);
             }
             areGoalsVisible = false;
-            ShowHideTimerIfAllowed(false);
+            UpdateTimerPosition();
         }
 
         internal void OnSceneChange(Scene oldScene, Scene newScene)
@@ -336,13 +333,18 @@ namespace VogsBingoMod.UI
             }
         }
 
-        internal void UpdateUIScale()
+        internal void UpdateUIScale(bool isInitial = false)
         {
             float scale = GetUIScaleFromConfig();
             boardObj.transform.localScale = Vector3.one * scale;
             joinRoomButton?.gameObject.transform.localScale = Vector3.one * scale;
             exitRoomButton?.gameObject.transform.localScale = Vector3.one * scale;
+            timerText?.gameObject.transform.localScale = Vector3.one * scale;
             currentScale = scale;
+            if (!isInitial)
+            {
+                UpdateTimerPosition();
+            }
         }
 
         internal void UpdateGoalTextColor()
@@ -402,6 +404,40 @@ namespace VogsBingoMod.UI
         {
             previousGoalMarkTime = previousTimerAmount + currentTimerSegment;
 
+        }
+
+        internal void UpdateTimerVisibility()
+        {
+            timerText?.gameObject.SetActive(VogsBingoModPlugin.instance.showTimer.Value);
+        }
+
+        internal void UpdateTimerPosition()
+        {
+            if (areGoalsVisible)
+            {
+                Vector3 leftmostGoalPosition = GetTopLeftmostGoalPosition();
+                timerText?.gameObject.transform.position = leftmostGoalPosition + (Vector3.left * 125 + Vector3.up * 80) * GetUIScaleFromConfig();
+            } else
+            {
+                timerText?.gameObject.transform.position = Vector3.right * Screen.width + Vector3.up * (Screen.height + 70 * GetUIScaleFromConfig());
+            }
+        }
+
+        Vector3 GetTopLeftmostGoalPosition()
+        {
+            if (uiGoals == null || uiGoals.Length < 1)
+            {
+                return Vector3.zero;
+            }
+            Vector3 result = uiGoals[0].gameObject.transform.position;
+            for (int i = 1; i < uiGoals.Length; i++)
+            {
+                if (uiGoals[i].gameObject.transform.position.x < result.x || (uiGoals[i].gameObject.transform.position.x == result.x && uiGoals[i].gameObject.transform.position.y > result.y))
+                {
+                    result = uiGoals[i].gameObject.transform.position;
+                }
+            }
+            return result;
         }
 
         float GetUIScaleFromConfig() =>(VogsBingoModPlugin.UIScaleOptions)VogsBingoModPlugin.instance.uiScaleConfig.BoxedValue

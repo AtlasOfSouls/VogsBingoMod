@@ -171,6 +171,6 @@ public partial class VogsBingoModPlugin : BaseUnityPlugin
 
     void UpdateTimerVisibility(object sender, EventArgs args)
     {
-        UICanvas.GetInstance().ShowHideTimerIfAllowed(UICanvas.GetInstance().areGoalsVisible);
+        UICanvas.GetInstance().UpdateTimerVisibility();
     }
 }

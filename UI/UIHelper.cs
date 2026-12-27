@@ -145,14 +145,14 @@ namespace VogsBingoMod.UI
                     break;
                 case VisibilityState.JustBoard:
                     uiCanvas.boardObj.SetActive(false);
-                    uiCanvas.ShowHideTimerIfAllowed(false);
+                    uiCanvas.UpdateTimerPosition();
                     visibilityState = VisibilityState.Nothing;
                     break;
                 case VisibilityState.Nothing:
                     if (NetworkHandler.connectState == ConnectionState.Connected)
                     {
                         uiCanvas.boardObj.SetActive(true);
-                        uiCanvas.ShowHideTimerIfAllowed(true);
+                        uiCanvas.UpdateTimerPosition();
                         uiCanvas.exitRoomButton?.gameObject.SetActive(true);
                         visibilityState = VisibilityState.Everything;
                     } else

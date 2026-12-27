@@ -72,7 +72,7 @@ namespace VogsBingoMod.UI
                 }
             }
             VogsBingoModPlugin.LogInfo($"About to apply the texture change.");
-            Texture.Apply(false);
+            Texture.Apply(true);
             VogsBingoModPlugin.LogInfo($"Done applying the texture change.");
         }
     }
