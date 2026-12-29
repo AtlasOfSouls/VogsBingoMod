@@ -295,7 +295,7 @@ namespace VogsBingoMod.UI
             template.SetActive(false);
             template.AddComponent<CanvasRenderer>();
             Image imgComponent = template.AddComponent<Image>();
-            TextureHandler.SetSprite("DropdownFullPanel", imgComponent);
+            TextureHandler.SetSprite(TextureHandler.bingosyncDropdownName, imgComponent);
             dropdownComp.template = template.GetComponent<RectTransform>();
             GameObject toggle = new GameObject("Toggle");
             RectTransform toggleTransform = toggle.AddComponent<RectTransform>();

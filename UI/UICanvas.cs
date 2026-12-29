@@ -328,12 +328,24 @@ namespace VogsBingoMod.UI
 
         internal void SetDropdownOptions(RoomType roomType)
         {
+            if (teamColorsDropdown == null)
+            {
+                return;
+            }
+
+            string dropdownSpriteName;
             if (roomType == RoomType.Bingosync)
             {
-                this.teamColorsDropdown?.SetOptions(bingosyncColorOptions);
+                dropdownSpriteName = TextureHandler.bingosyncDropdownName;
+                this.teamColorsDropdown.SetOptions(bingosyncColorOptions);
             } else
             {
-                this.teamColorsDropdown?.SetOptions(caravanColorOptions);
+                dropdownSpriteName = TextureHandler.caravanDropdownName;
+                this.teamColorsDropdown.SetOptions(caravanColorOptions);
+            }
+            if (teamColorsDropdown.template.gameObject.TryGetComponent<Image>(out Image imgComponent))
+            {
+                TextureHandler.SetSprite(dropdownSpriteName, imgComponent);
             }
         }
 

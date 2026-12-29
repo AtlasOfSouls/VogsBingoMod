@@ -1,7 +1,6 @@
 /// author: AtlasOfSouls
 /// © 2026 AtlasOfSouls
 using System.Collections.Generic;
-using System.IO;
 using UnityEngine;
 using System.Reflection;
 using UnityEngine.UI;
@@ -14,6 +13,8 @@ namespace VogsBingoMod.UI
         const int goalPngHeight = goalPngWidth;
         internal const string standardBackgroundName = "StandardBackground";
         internal const string standardBackgroundHighlightName = "StandardBackgroundHighlight";
+        internal const string bingosyncDropdownName = "BingosyncDropdownPanel";
+        internal const string caravanDropdownName = "CaravanDropdownPanel";
         static Dictionary<string, Texture2D> textures = new Dictionary<string, Texture2D>();
         static Dictionary<string, Sprite> sprites = new Dictionary<string, Sprite>();
         internal static Texture2D GetTexture(string imgName)

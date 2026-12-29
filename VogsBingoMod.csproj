@@ -41,7 +41,8 @@
   </ItemGroup>
 
   <ItemGroup>
-    <EmbeddedResource Include="Assets/DropdownFullPanel.png"/>
+    <EmbeddedResource Include="Assets/BingosyncDropdownPanel.png"/>
+    <EmbeddedResource Include="Assets/CaravanDropdownPanel.png"/>
     <EmbeddedResource Include="Automarking/Goals.json"/>
     <EmbeddedResource Include="Assets/StandardBackground.png"/>
     <EmbeddedResource Include="Assets/StandardBackgroundHighlight.png"/>
